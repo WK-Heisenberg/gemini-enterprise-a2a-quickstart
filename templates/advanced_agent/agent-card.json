@@ -1,0 +1,33 @@
+{
+  "name": "enterprise-a2a-multi-agent",
+  "displayName": "Enterprise Multi-Tool Support Agent",
+  "description": "An externally hosted A2A agent that handles multiple complex business operations.",
+  "url": "REPLACED_DURING_REGISTRATION",
+  "protocolVersion": "1.0",
+  "defaultInputModes": ["TEXT"],
+  "defaultOutputModes": ["TEXT"],
+  "version": "1.0.0",
+  "capabilities": {
+    "a2aVersion": "1.0"
+  },
+  "skills": [
+    {
+      "id": "check_inventory",
+      "name": "check_inventory",
+      "description": "You MUST use this tool to check the current stock level anytime a user mentions inventory, stock, or provides an Item ID.",
+      "type": "function",
+      "tags": ["inventory", "stock"],
+      "inputSchema": { "type": "object", "properties": { "item_id": { "type": "string", "description": "The ID of the item to check" } }, "required": ["item_id"] },
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "create_ticket",
+      "name": "create_ticket",
+      "description": "You MUST use this tool to create a new IT or customer support ticket when the user asks for help, reports an issue, or wants to open a ticket.",
+      "type": "function",
+      "tags": ["support", "ticket"],
+      "inputSchema": { "type": "object", "properties": { "title": { "type": "string" }, "description": { "type": "string" }, "priority": { "type": "string" } }, "required": ["title", "description", "priority"] },
+      "outputModes": ["application/json"]
+    }
+  ]
+}
